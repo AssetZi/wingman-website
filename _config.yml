@@ -46,6 +46,8 @@ campaigns:
   coach: "https://apps.apple.com/app/apple-store/id6740700573?pt=125547798&ct=nov-male&mt=8"
   cotton-mouth: "https://apps.apple.com/app/apple-store/id6740700573?pt=125547798&ct=nov-cotton&mt=8"
   parents: "https://apps.apple.com/app/apple-store/id6740700573?pt=125547798&ct=ww-nov-female&mt=8"
+  # Free calculator page (/minimum-wrestling-weight-calculator/)
+  mww-calc: "https://apps.apple.com/app/apple-store/id6740700573?pt=125547798&ct=web-mww-calc&mt=8"
 # Android interest form writes to the android_interest table. Publishable key only; it can insert, never read.
 supabase:
   url: "https://jwybnzgdqpptrtsuvxwy.supabase.co"

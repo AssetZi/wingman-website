@@ -1,0 +1,119 @@
+---
+layout: default
+title: "Minimum Wrestling Weight Calculator (2026-27 rules)"
+description: "Free calculator for high school wrestlers and coaches. Enter weight and body fat to see the lowest weight you can certify at and how many weeks the descent takes. Updated for the 19 percent floor for girls."
+permalink: /minimum-wrestling-weight-calculator/
+campaign: mww-calc
+cta_label: "Download Weight Wingman"
+cta_sub: "Free on the App Store."
+meta_pixel: false
+---
+
+<section class="page-content container mww">
+  <h1>Minimum wrestling weight calculator</h1>
+  <p class="mww-lede">High school rules for 2026-27: 7 percent body fat for boys, 19 percent for girls, and no more than 1.5 percent of body weight a week. The girls' floor was 12 percent until this season.</p>
+
+  <form id="mww-form" class="mww-form" novalidate>
+    <div class="mww-field">
+      <label for="mww-weight">Current weight (lb)</label>
+      <input id="mww-weight" name="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="130" required>
+    </div>
+    <div class="mww-field">
+      <label for="mww-fat">Body fat (%)</label>
+      <input id="mww-fat" name="fat" type="text" inputmode="decimal" autocomplete="off" placeholder="24" required aria-describedby="mww-fat-hint">
+      <p class="mww-hint" id="mww-fat-hint">From a skinfold or other body fat test.</p>
+    </div>
+    <fieldset class="mww-field mww-sex">
+      <legend>Wrestler</legend>
+      <div class="mww-seg">
+        <input type="radio" id="mww-boys" name="sex" value="boys" checked>
+        <label for="mww-boys">Boys</label>
+        <input type="radio" id="mww-girls" name="sex" value="girls">
+        <label for="mww-girls">Girls</label>
+      </div>
+    </fieldset>
+    <div class="mww-field">
+      <label for="mww-date">Start date</label>
+      <input id="mww-date" name="date" type="date" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg mww-submit">Calculate minimum weight</button>
+    <p class="mww-error" id="mww-error" role="alert"></p>
+    <p class="mww-hint">The math runs on this page. Nothing you enter is sent anywhere.</p>
+  </form>
+
+  <section id="mww-result" class="mww-result" aria-live="polite" aria-atomic="true" aria-labelledby="mww-result-h">
+    <h2 id="mww-result-h" class="sr-only">Your result</h2>
+    <p class="mww-disclaimer">This is an estimate. Only your state's certified assessment sets your minimum weight.</p>
+    <p class="mww-big"><span id="mww-min">&ndash;</span> <span class="mww-unit">lb</span></p>
+    <p class="mww-note" id="mww-note" hidden></p>
+    <p class="mww-class">Your lowest weight class is the first one at or above this number in your state.</p>
+    <p class="mww-plan" id="mww-plan">Enter weight and body fat to see how long the descent takes.</p>
+    <div id="mww-table-wrap" hidden>
+      <table class="mww-table">
+        <caption class="sr-only">Lowest allowed weight by week</caption>
+        <thead>
+          <tr><th scope="col">Week</th><th scope="col">Date</th><th scope="col">Lowest allowed weight</th></tr>
+        </thead>
+        <tbody id="mww-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2>What the number does not tell you</h2>
+  <p>It does not tell you what to eat and drink this week to get there without wrestling flat. That is what Weight Wingman does: a calorie and water target for today that moves as the weigh-in gets closer. Coaches see the whole roster on one screen, free.</p>
+  {% include landing-cta.html id="mww" %}
+  <p class="mww-more"><a href="{% post_url 2026-11-25-wrestling-weight-certification-girls-body-fat-floor-19-percent %}">Read: weight certification in 2026-27 and the girls' 19 percent floor</a></p>
+
+  <h2>How minimum wrestling weight is calculated</h2>
+  <p>Two steps, the same ones this calculator runs.</p>
+  <ol>
+    <li><strong>Lean mass.</strong> Weight times (1 minus body fat). A 130 lb girl at 24 percent body fat carries 98.8 lb of lean mass.</li>
+    <li><strong>Weight at the floor.</strong> Lean mass divided by (1 minus the floor). At the 19 percent floor, 98.8 &divide; 0.81 = 122.0 lb. A boy uses 7 percent, so the divisor is 0.93.</li>
+  </ol>
+  <p>The descent plan then limits how quickly a wrestler can get there. This calculator takes 1.5 percent of the starting weight per week, counted by the day. For that 130 lb wrestler it is 1.95 lb a week, so 122.0 lb is first allowed 29 days after the start date.</p>
+
+  <h2>Minimum wrestling weight questions</h2>
+  <h3>What is minimum wrestling weight?</h3>
+  <p>It is the lowest weight a high school wrestler is allowed to compete at that season. It is set at weight certification from the wrestler's weight and body fat on the day of the assessment.</p>
+  <h3>What is the minimum body fat for high school wrestlers?</h3>
+  <p>For 2026-27 it is 7 percent for boys and 19 percent for girls. The girls' number was 12 percent through last season.</p>
+  <h3>How much weight can a wrestler lose per week?</h3>
+  <p>The descent plan allows no more than 1.5 percent of body weight a week. The table above shows the lowest weight allowed on each date.</p>
+  <h3>What if body fat is already under the floor?</h3>
+  <p>Then the minimum is the current weight. States have their own process for this case, and the assessor is the person to ask.</p>
+  <h3>Is this my official minimum weight?</h3>
+  <p>No. This is an estimate from the numbers you type in. Only your state's certified assessment sets your minimum weight and your descent plan.</p>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Minimum Wrestling Weight Calculator",
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Weight Wingman", "url": "{{ site.url }}" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is minimum wrestling weight?", "acceptedAnswer": { "@type": "Answer", "text": "It is the lowest weight a high school wrestler is allowed to compete at that season. It is set at weight certification from the wrestler's weight and body fat on the day of the assessment." } },
+        { "@type": "Question", "name": "What is the minimum body fat for high school wrestlers?", "acceptedAnswer": { "@type": "Answer", "text": "For 2026-27 it is 7 percent for boys and 19 percent for girls. The girls' number was 12 percent through last season." } },
+        { "@type": "Question", "name": "How is minimum wrestling weight calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Lean mass is weight times (1 minus body fat). Minimum weight is lean mass divided by (1 minus the body fat floor): 0.93 for boys and 0.81 for girls. A 130 lb girl at 24 percent body fat has 98.8 lb of lean mass and a minimum weight of 122.0 lb." } },
+        { "@type": "Question", "name": "How much weight can a wrestler lose per week?", "acceptedAnswer": { "@type": "Answer", "text": "The descent plan allows no more than 1.5 percent of body weight a week." } },
+        { "@type": "Question", "name": "What if body fat is already under the floor?", "acceptedAnswer": { "@type": "Answer", "text": "Then the minimum is the current weight. States have their own process for this case, and the assessor is the person to ask." } },
+        { "@type": "Question", "name": "Is this my official minimum weight?", "acceptedAnswer": { "@type": "Answer", "text": "No. This is an estimate. Only your state's certified assessment sets your minimum weight and your descent plan." } }
+      ]
+    }
+  ]
+}
+</script>
+<script src="{{ '/assets/js/mww-calc.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/landing.js' | relative_url }}" defer></script>
